@@ -62,18 +62,24 @@ end
 ################################################################################
 # Helper method for checking functions of `ParameterFunction`s
 function _check_param_func_method(_error::Function, func::Function, prefs)
-    supp_type = typeof(Tuple(Vector{Float64}(undef, length(prefs)), prefs))
+    float_inputs = Tuple(Vector{Float64}(undef, length(prefs)), prefs)
+    supp_type = typeof(float_inputs)
     if !hasmethod(func, supp_type)
-        _error("Parameter function method `$(func)` is not defined for `$(func)(",
-               join(Tuple(prefs), ", ") * ")`. Note that the infinite parameter ",
-               "arguments `" * join(Tuple(prefs), ", ") * "` are checked via a ",
-               "numeric support (each parameter is a `Float64`) of the same format. ",
-               "If you get this message specifying a function for the ",
-               "bounds/fix-value/start of a variable, then the function arguments ",
-               "do not properly accomodate the format of the variable's infinite ",
-               "parameters. Or if you got this message from specifying ",
-               "`DomainRestrictions` the function inputs do not match the ",
-               "input format specied for the infinite parameters.")
+        prefs_str = _add_on_parameter_refs("", prefs)
+        pref_strs = split(prefs_str[2:end-1], ", ")
+        types = typeof.(float_inputs)
+        input_signatures = [string(p, "::", t) for (p, t) in zip(pref_strs, types)]
+        input_signature = string("(", join(input_signatures, ", "), ")")
+        err_str = "The function `$(func)` which was provided for a parameter " * 
+            "function (possibly specified as a variable bound/start) is not " * 
+            "defined to be called as `$(func)$input_signature`." *
+            "\n\nThis error may be because the signature of the function you are " *
+            "specifying for the bounds/fix-value/start of a variable does not " *
+            "match the format of the variable's infinite parameters `$prefs_str`. " *
+            "Or this error may be due to providing `DomainRestrictions` with a " *
+            "function whose signature does not accomodate the specified infinite " *
+            "parameters `$prefs_str`."
+        _error(err_str)
     end
     return
 end
