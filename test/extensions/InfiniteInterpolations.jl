@@ -33,6 +33,7 @@ using Interpolations # TODO: Move to runtests.jl once OffSetArrays type piracy p
     # Set up the results
     mockOptimizer = JuMP.backend(tb).optimizer.model
     MOI.set(mockOptimizer, MOI.TerminationStatus(), MOI.ALMOST_LOCALLY_SOLVED)
+    MOI.set(mockoptimizer, MOI.ResultCount(), 1)
 
     # Set up the transformation variables
     βVar = transformation_variable(β, label = InfiniteOpt.All)
