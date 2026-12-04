@@ -155,10 +155,13 @@ For example, let's consider a random variable ``x \in \mathcal{N}(0,1)`` with
 supports `[-0.5, 0.5]`:
 ```jldoctest rand_define; setup = :(using InfiniteOpt, Distributions; model = InfiniteModel())
 julia> dist = Normal(0., 1.)
-Normal{Float64}(μ=0.0, σ=1.0)
+Normal distribution
+Parameters:   
+  μ = 0.0
+  σ = 1.0
 
 julia> domain = UniDistributionDomain(dist)
-Normal{Float64}(μ=0.0, σ=1.0)
+Normal(0.0, 1.0)
 
 julia> x_param = build_parameter(error, domain, supports = [-0.5, 0.5]);
 ```
@@ -201,7 +204,10 @@ parameter with mean 0 and standard deviation 1 can be defined:
 julia> using Distributions
 
 julia> dist = Normal(0., 1.)
-Normal{Float64}(μ=0.0, σ=1.0)
+Normal distribution
+Parameters:   
+  μ = 0.0
+  σ = 1.0
 
 julia> @infinite_parameter(model, ξ ~ dist, num_supports = 10)
 ξ
@@ -254,12 +260,7 @@ domains to not be treated independently. Hence, we'll want `independent = false`
 (the default value). For example, a 2-dimensional parameter 
 ``\theta \sim \mathcal{N}(\mu, \Sigma)`` is defined:
 ```jldoctest macro_define; setup = :(using Random; Random.seed!(0))
-julia> dist = MvNormal([0, 0], [1 0; 0 2])
-FullNormal(
-dim: 2
-μ: [0.0, 0.0]
-Σ: [1.0 0.0; 0.0 2.0]
-)
+julia> dist = MvNormal([0, 0], [1 0; 0 2]);
 
 julia> @infinite_parameter(model, θ[1:2] ~ dist, num_supports = 3)
 2-element Vector{GeneralVariableRef}:
@@ -491,13 +492,7 @@ supports, [`fill_in_supports!`](@ref) allows for supports generation. For
 example, for a 2D random variable `ξ` under a multivariate Gaussian 
 distribution, we can generate supports for it in the following way:
 ```jldoctest supp_gen_defined
-julia> dist = MvNormal([0., 0.], [1. 0.; 0. 2.])
-FullNormal(
-dim: 2
-μ: [0.0, 0.0]
-Σ: [1.0 0.0; 0.0 2.0]
-)
-
+julia> dist = MvNormal([0., 0.], [1. 0.; 0. 2.]);
 
 julia> @infinite_parameter(model, ξ[1:2] ~ dist);
 

@@ -131,13 +131,14 @@
     @testset "domain_string (DistributionDomain)" begin
         # test univariate domain
         domain = UniDistributionDomain(Uniform())
-        @test InfiniteOpt.domain_string(MIME("text/plain"), domain) == "Uniform{Float64}(a=0.0, b=1.0)"
-        @test InfiniteOpt.domain_string(MIME("text/latex"), domain) == "Uniform{Float64}(a=0.0, b=1.0)"
+        str = string(Uniform())
+        @test InfiniteOpt.domain_string(MIME("text/plain"), domain) == str
+        @test InfiniteOpt.domain_string(MIME("text/latex"), domain) == str
         # test mulivariate domain
         domain = MultiDistributionDomain(MvNormal([1], ones(1, 1)))
-        str = "FullNormal(\ndim: 1" # just test first part
+        str = string(MvNormal([1], ones(1, 1)))
         @test InfiniteOpt.domain_string(MIME("text/plain"), domain)[1:length(str)] == str
-        @test InfiniteOpt.domain_string(MIME("text/latex"), domain)[1:length(str)]  == str
+        @test InfiniteOpt.domain_string(MIME("text/latex"), domain)[1:length(str)] == str
     end
     # test domain_string (CollectionDomain)
     @testset "domain_string (CollectionDomain)" begin
