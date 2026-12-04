@@ -77,7 +77,7 @@ function _check_param_func_method(_error::Function, func::Function, prefs)
             "specifying for the bounds/fix-value/start of a variable does not " *
             "match the format of the variable's infinite parameters `$prefs_str`. " *
             "Or this error may be due to providing `DomainRestrictions` with a " *
-            "function whose signature does not accomodate the specified infinite " *
+            "function whose signature does not accommodate the specified infinite " *
             "parameters `$prefs_str`."
         _error(err_str)
     end
