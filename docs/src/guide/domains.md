@@ -60,7 +60,7 @@ For example, let's make a `UniDistributionDomain` that depends on a Beta distrib
 julia> using Distributions;
 
 julia> domain = UniDistributionDomain(Beta(2,2))
-Beta{Float64}(α=2.0, β=2.0)
+Beta(2.0, 2.0)
 ```
 User-defined distributions are also permissible so long as they are created in
 accordance with `Distributions.jl`.
@@ -84,11 +84,7 @@ julia> using Distributions;
 julia> dist = MvNormal([0., 0.], [1. 0.; 0. 2.]);
 
 julia> domain = MultiDistributionDomain(dist)
-FullNormal(
-dim: 2
-μ: [0.0, 0.0]
-Σ: [1.0 0.0; 0.0 2.0]
-)
+MvNormal([0.0, 0.0], [1.0 0.0; 0.0 2.0])
 ```
 
 !!! note 
