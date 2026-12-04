@@ -568,7 +568,6 @@ Implement [`JuMP.solution_summary`](https://jump.dev/JuMP.jl/v1/api/JuMP/#JuMP.s
 for transformation backends. If applicable, this should be extended for 
 new backend types. No extension is needed for [`JuMPBackend`](@ref)s.
 """
-# Define for JuMPBackend
 function JuMP.solution_summary(
     backend::JuMPBackend;
     result::Int = 1,
